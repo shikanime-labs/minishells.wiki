@@ -1,40 +1,24 @@
-<!-- owner: Automata | zone: technical | purpose: Catalog of minishells devenv shells and their toolchains -->
+<!-- owner: Automata | zone: technical | purpose: Summary of the minishells devenv shell catalog; canonical doc lives in-repo -->
 # Shells
 
-All shells are defined in `flake.nix` under `devenv.shells`. Most import
-`base` and layer languages, packages, env vars, and hooks on top. The flake
-imports `devlib`, so `default` reuses the `git`, `nix`, `shell`, and
-`shikanime` profiles from `devlib.devenvModules`.
+All shells are defined in `flake.nix` under `devenv.shells`. The
+canonical, complete catalog — every shell with its imports, languages,
+packages, services, and env vars — is the in-repo document:
+[`docs/shells.md`](https://github.com/shikanime-labs/minishells/blob/main/docs/shells.md).
 
-## Foundation
+## Shape
 
-- `default` — imports the devlib devenvModules profiles. It is the direnv
-  target.
-- `base` — common floor: `containers = mkForce { }`, plus `gh` and `sapling`.
+- `default` imports the devlib devenvModules profiles (`git`, `nix`,
+  `shell`, `shikanime`). It is the direnv target.
+- `base` is the common floor: containers forced off, plus `gh` and
+  `sapling`.
+- Org shells layer on `base`: `cloud-pi-native` (k8s/ops CLIs) with the
+  `console`, `helm-charts`, and `socle` variants; `facebook/sapling`,
+  `torvalds/linux`, `longhorn`, `nixos`, `zed`, `shikanime-studio`,
+  `jj-vcs`. `codegouvfr` stands alone with containers forced off.
+- `templates/default` is a flake template. Its shipped `.envrc` still
+  resolves the flake through the old `shikanime-studio` path — see the
+  canonical doc.
 
-## Shells
-
-| Shell | Languages | Notable packages |
-| --- | --- | --- |
-| `cloud-pi-native` | — | kubectl, helm, teleport, vault, velero, cnpg plugin, JRE |
-| `cloud-pi-native/console` | JS + pnpm | nodejs, docker, chromium/firefox, Prisma 6 engines, plus prometheus service |
-| `cloud-pi-native/helm-charts` | helm | inherits cloud-pi-native |
-| `cloud-pi-native/socle` | python + uv, ruby | inherits cloud-pi-native |
-| `codegouvfr` | JS + yarn | containers forced off |
-| `jj-vcs` | rust | libiconv |
-| `facebook` / `facebook/sapling` | JS + yarn, rust, python | gnumake, mercurial, libiconv |
-| `torvalds` / `torvalds/linux` | C | kernel build stack: gcc, bison, flex, bc, ncurses, openssl, zlib, elfutils/pahole when available |
-| `longhorn` | go | docker, kubectl, kustomize, golangci-lint + gotest git hooks |
-| `nixos` | nix | nixpkgs-review |
-| `zed` | — | full native build stack: cmake, clang/llvm, lld, libgit2, X11 libs, sqlite |
-| `shikanime-studio` | nix | ghstack |
-
-Hierarchy: `facebook/sapling` imports `facebook`. `cloud-pi-native/*` and
-`facebook` inherit `base`. `codegouvfr` stands alone.
-
-## Template
-
-`templates/default` is a flake template. Run `nix flake init -t
-github:shikanime-studio/minishells#default` to start from it. The shipped
-`.envrc` runs `use flake github:shikanime-studio/minishells
---accept-flake-config --no-pure-eval` when nix is present.
+Full table with per-shell packages:
+[`docs/shells.md`](https://github.com/shikanime-labs/minishells/blob/main/docs/shells.md).
