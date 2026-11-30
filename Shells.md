@@ -13,7 +13,7 @@ packages, services, and env vars — is the in-repo document:
 - `base` is the common floor: containers forced off, plus `gh` and
   `sapling`.
 - Org shells layer on `base`: `cloud-pi-native` (k8s/ops CLIs) with the
-  `console`, `helm-charts`, and `socle` variants; `facebook/sapling`,
+  `console`, `helm-charts`, `socle`, and `sonarqube-cli` variants; `facebook/sapling`,
   `torvalds/linux`, `longhorn`, `nixos`, `zed`, `shikanime-studio`,
   `jj-vcs`. `codegouvfr` stands alone with containers forced off.
 - `templates/default` is a flake template. Its shipped `.envrc` still
