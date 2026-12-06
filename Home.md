@@ -12,3 +12,13 @@ with: system config plugged in once, one shell per project via
 ## Pages
 
 - [Shells](Shells.md) — every `devenv.shells` entry, its imports, and what it adds.
+
+## Contribution
+
+Pull requests follow the org default template defined in
+[shikanime-labs/.github](https://github.com/shikanime-labs/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+The repository carries no local template.
+
+Blank issues are disabled. Open an issue from one of the provided templates;
+usage questions belong in
+[Discussions](https://github.com/shikanime-labs/manifests/discussions).
