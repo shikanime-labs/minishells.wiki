@@ -16,9 +16,9 @@ packages, services, and env vars — is the in-repo document:
   `console`, `helm-charts`, `socle`, and `sonarqube-cli` variants; `facebook/sapling`,
   `torvalds/linux`, `longhorn`, `nixos`, `zed`, `shikanime-studio`,
   `jj-vcs`. `codegouvfr` stands alone with containers forced off.
-- `templates/default` is a flake template. Its shipped `.envrc` still
-  resolves the flake through the old `shikanime-studio` path — see the
-  canonical doc.
+- `templates/default` is a flake template. Its shipped `.envrc` runs
+  `use flake github:shikanime-labs/minishells --accept-flake-config
+  --no-pure-eval` when nix is present — see the canonical doc.
 
 Full table with per-shell packages:
 [`docs/shells.md`](https://github.com/shikanime-labs/minishells/blob/main/docs/shells.md).
